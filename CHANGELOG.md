@@ -15,6 +15,8 @@
   `condition` and `modifier`. In the old format, tables such as grass and ferns failed validation with "Unreachable
   entry".
   Add-on data packs that still use the old loot format need the same conversion.
+- The JEI harvest tool note also works with the named tool predicates that 26.3 loot tables refer to, such as
+  `minecraft:tool/can_silk_touch`, which 26.3 loads with the data registries.
 
 ## Unreleased (26.1.2)
 
