@@ -19,6 +19,12 @@ public class Gameplay {
     @Value(comment = "The growth modifier applied for each level of efficiency that the harvest tool has.")
     public float efficiency_growth_modifier = 0.05f;
 
+    @Value(comment = "The number of ticks a hopper pot waits between attempts to move its stored items into the block below. A vanilla hopper waits 8 ticks.")
+    public int hopper_export_cooldown = 8;
+
+    @Value(comment = "When the block below a hopper pot accepts nothing, the wait doubles after each failed attempt, up to this many ticks. It drops back to hopper_export_cooldown as soon as an item is moved.")
+    public int hopper_export_max_cooldown = 128;
+
     @Value(comment = "If the player has not placed a harvest tool in a pot this default will be used. For example, if you set this to shears with the silk touch enchantment players will not need to use shears or silk touch in pots in order to get certain item drops.")
     public JsonObject default_harvest_stack = DataHelper.GSON.fromJson("{}", JsonObject.class);
 

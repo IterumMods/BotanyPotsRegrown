@@ -14,6 +14,7 @@ import net.darkhax.botanypots.common.api.data.recipes.RecipeCache;
 import net.darkhax.botanypots.common.api.data.recipes.crop.Crop;
 import net.darkhax.botanypots.common.api.data.recipes.soil.Soil;
 import net.darkhax.botanypots.common.impl.BotanyPotsMod;
+import net.darkhax.botanypots.common.impl.config.Gameplay;
 import net.darkhax.botanypots.common.impl.Helpers;
 import net.darkhax.botanypots.common.impl.block.PotType;
 import net.darkhax.botanypots.common.impl.block.menu.BotanyPotMenu;
@@ -68,6 +69,7 @@ public class BotanyPotBlockEntity extends AbstractBotanyPotBlockEntity {
     public TickAccumulator growthTime = new TickAccumulator(-1f);
     public int comparatorLevel = 0;
     protected TickAccumulator exportCooldown = new TickAccumulator(0f);
+    protected int exportBackoff = 0;
     protected TickAccumulator growCooldown = new TickAccumulator(0f);
     private int bonemealCooldown = 0;
 
@@ -103,10 +105,14 @@ public class BotanyPotBlockEntity extends AbstractBotanyPotBlockEntity {
             if (pot.growCooldown.getTicks() > 0) {
                 pot.growCooldown.tickDown(level);
             }
-            if (pot.growCooldown.getTicks() <= 0 && crop.isGrowthSustained(context, level)) {
+            final int requiredGrowthTicks = Helpers.getRequiredGrowthTicks(pot.recipeContext, pot.level, crop, soil);
+            if (requiredGrowthTicks < 0) {
+                // The crop cannot grow with this soil and these modifiers (upstream #165).
+                pot.updateComparatorLevel(0);
+            }
+            else if (pot.growCooldown.getTicks() <= 0 && crop.isGrowthSustained(context, level)) {
                 pot.growthTime.tickUp(level);
                 crop.onGrowthTick(context, level);
-                final int requiredGrowthTicks = Helpers.getRequiredGrowthTicks(pot.recipeContext, pot.level, crop, soil);
                 if (pot.growthTime.getTicks() >= requiredGrowthTicks) {
                     pot.updateComparatorLevel(15);
                     pot.growCooldown.setTicks(5f);
@@ -131,19 +137,32 @@ public class BotanyPotBlockEntity extends AbstractBotanyPotBlockEntity {
             }
         }
         // Update Inventory
-        if (pot.isHopper()) {
+        // Before upstream #524 the export cooldown was reset to 0, so hopper pots tried to push their storage into the block
+        // below on every tick. Exports now wait a configurable cooldown and back off exponentially while nothing can be
+        // moved, as in PR #499 by Vonr.
+        if (pot.isHopper() && level instanceof ServerLevel serverLevel) {
             pot.exportCooldown.tickDown(level);
             if (pot.exportCooldown.getTicks() <= 0) {
-                if (level instanceof ServerLevel serverLevel && !serverLevel.getBlockState(pot.below.get()).isAir()) {
+                boolean hasItems = false;
+                boolean moved = false;
+                if (!serverLevel.getBlockState(pot.below.get()).isAir()) {
                     for (int slot : BotanyPotBlockEntity.STORAGE_SLOTS) {
                         final ItemStack stack = pot.getItem(slot);
                         if (!stack.isEmpty()) {
-                            final ItemStack result = Services.GAMEPLAY.inventoryInsert(serverLevel, pot.below.get(), Direction.UP, stack);
-                            pot.setItem(slot, result);
+                            hasItems = true;
+                            final int countBefore = stack.getCount();
+                            final ItemStack result = Services.GAMEPLAY.inventoryInsert(serverLevel, pot.below.get(), Direction.UP, stack.copy());
+                            if (result.getCount() != countBefore || !ItemStack.isSameItemSameComponents(result, stack)) {
+                                pot.setItem(slot, result);
+                                moved = true;
+                            }
                         }
                     }
                 }
-                pot.exportCooldown.reset();
+                final Gameplay gameplay = BotanyPotsMod.CONFIG.get().gameplay;
+                pot.exportBackoff = (moved || !hasItems) ? 0 : Math.min(pot.exportBackoff + 1, 16);
+                final long cooldown = Math.max(1L, (long) gameplay.hopper_export_cooldown) << pot.exportBackoff;
+                pot.exportCooldown.setTicks(Math.min(cooldown, Math.max(gameplay.hopper_export_cooldown, gameplay.hopper_export_max_cooldown)));
             }
         }
     }
@@ -151,7 +170,11 @@ public class BotanyPotBlockEntity extends AbstractBotanyPotBlockEntity {
     public boolean canHarvest() {
         final Soil soil = this.getOrInvalidateSoil();
         final Crop crop = this.getOrInvalidateCrop();
-        return soil != null && crop != null && this.growthTime.getTicks() >= Helpers.getRequiredGrowthTicks(this.getRecipeContext(), this.level, crop, soil) && crop.canHarvest(this.getRecipeContext(), this.level);
+        if (soil == null || crop == null) {
+            return false;
+        }
+        final int requiredGrowthTicks = Helpers.getRequiredGrowthTicks(this.getRecipeContext(), this.level, crop, soil);
+        return requiredGrowthTicks >= 0 && this.growthTime.getTicks() >= requiredGrowthTicks && crop.canHarvest(this.getRecipeContext(), this.level);
     }
 
     public void reset() {

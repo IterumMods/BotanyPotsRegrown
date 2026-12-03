@@ -120,6 +120,10 @@ public class Helpers {
         if (context instanceof BlockEntityContext beContext && beContext.pot().getBlockState().getBlock() instanceof BotanyPotBlock potBlock) {
             growthModifier += potBlock.getGrowthModifier(context, level, crop, soil);
         }
+        // A negative crop time, or modifiers that add up to zero or less, mean the crop cannot grow here (upstream #165).
+        if (cropTime < 0f || growthModifier <= 0f) {
+            return -1;
+        }
         return Mth.floor(cropTime / growthModifier);
     }
 
