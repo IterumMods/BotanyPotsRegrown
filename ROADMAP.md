@@ -45,6 +45,7 @@ Status: **proposed**. Nothing below is final until the owner approves it.
 | #364 | Group soils with the same modifier in JEI. | |
 | #6, #7 | Soils that change drops; loot conditions on crop output. | Large API change. Deferred. |
 | #422 | REI display. | Deferred. JEI is what the pack uses. |
+| (owner request) | Automatic seed support: crops from any mod work in pots without data. | Medium. When data loads, reuse the `/botanypots dump missing_crops` detection (crop, bush, sapling, mushroom, cactus, coral and sculk blocks) to add block-derived crop recipes in memory. Real recipes from mods and data packs always win, and the `botanypots:crop_generator_ignores` tag opts items out. Behind a config option. Crops that need special soil, are more than one block tall or drop items from code instead of their loot table may need data or the ignore tag. |
 | (found in testing) | Read the old 1.20 Botany Pots data format that some mods still ship. Croptopia (27 recipes) and Ars Magica Legacy (14) fail to load on 26.1.2 with "No key type" / "No key input". Converted copies of both mods' data now ship with the mod; a general reader would cover other mods too. | Accept drops without `type`, soils given as `{"block": ...}`, and `seed` in place of `input`, and log a one-line deprecation warning per mod. |
 
 ## 4. Mod compatibility data

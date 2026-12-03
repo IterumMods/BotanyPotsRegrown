@@ -85,7 +85,14 @@ public class LootTableDrops implements ItemDropProvider {
      * Finds the tool each display item needs, such as shears or Silk Touch, from the loot table's conditions.
      */
     public List<Component> buildDisplayNotes() {
-        return this.hasCachedTable() ? ToolRequirements.describe(BotanyPotsMod.server(), this.cachedTable.get(), this.getDisplayItems()) : List.of();
+        if (!this.hasCachedTable()) {
+            return List.of();
+        }
+        final List<Component> notes = ToolRequirements.describe(BotanyPotsMod.server(), this.cachedTable.get(), this.getDisplayItems());
+        if (BotanyPotsMod.LOG.isDebugEnabled() && notes.stream().anyMatch(note -> !note.getString().isEmpty())) {
+            BotanyPotsMod.LOG.debug("Tool requirements for {}: {}", this.tableId, notes.stream().map(Component::getString).toList());
+        }
+        return notes;
     }
 
     /**
