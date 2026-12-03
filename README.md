@@ -1,23 +1,43 @@
-# BotanyPots – unofficial port to Minecraft 26.1
+# Botany Pots Regrown
 
-This is an **unofficial** port of [BotanyPots](https://github.com/Darkhax-Minecraft/BotanyPots) by Darkhax
-from Minecraft 1.21.1 to **Minecraft 26.1.x** (26.1, 26.1.1, 26.1.2) for **NeoForge** and **Fabric**.
-It is not affiliated with or supported by the original author. Please do not report issues with this port
-to the upstream project; use the [issue tracker of this repository](https://github.com/mike-goldfinger/BotanyPots/issues) instead.
+Botany Pots Regrown is a maintained continuation of [Botany Pots](https://github.com/Darkhax-Minecraft/BotanyPots)
+by **Darkhax** (Tyler Hancock), for Minecraft **26.x** on **NeoForge** and **Fabric**.
+The mod adds pots that grow crops, flowers, trees and other plants. Hopper pots can farm by themselves.
 
-The mod is licensed under the [LGPL v2.1](LICENSE), like the original.
+It is not affiliated with or supported by Darkhax. Please report problems with this version to
+[this repository's issue tracker](https://github.com/IterumMods/BotanyPotsRegrown/issues), not upstream.
+
+The mod id stays `botanypots`, so existing worlds, datapacks, scripts and addons keep working.
+
+## Credits
+
+- **Darkhax** wrote Botany Pots and keeps the copyright on the original code and art. Botany Pots Regrown keeps his
+  multiloader layout and builds on his [Bookshelf](https://github.com/Darkhax-Minecraft/Bookshelf) and
+  [Prickle](https://github.com/Darkhax-Minecraft/Prickle) libraries.
+- **Mike Reilly** ([mike-goldfinger](https://github.com/mike-goldfinger/BotanyPots)) ported the mod from 1.21.1 to 26.1.
+  That port is the base of this fork, and his commits keep his name. He also wrote the data packs in `datapacks/`.
+- Contributors to upstream pull requests whose work is adapted here are named in [CHANGELOG.md](CHANGELOG.md) and in the
+  commits that use it.
+
+## License
+
+Botany Pots Regrown is licensed under the [GNU LGPL v2.1](LICENSE), the same license as the original Botany Pots.
 
 ## Requirements
 
 | | Version |
 |---|---|
-| Minecraft | 26.1 – 26.1.2 |
+| Minecraft | 26.1 – 26.1.2 (26.3 planned) |
 | Java | 25 |
 | NeoForge | 26.1.0.1-beta or newer |
 | Fabric Loader / Fabric API | 0.18.6+ / any 26.1 build |
 | [Bookshelf](https://modrinth.com/mod/bookshelf-lib) | 26.1.2.15 or newer |
 | [Prickle](https://modrinth.com/mod/prickle) | 26.1.2.6 or newer |
 | [JEI](https://modrinth.com/mod/jei) | optional |
+
+## Roadmap
+
+[ROADMAP.md](ROADMAP.md) lists the upstream issues and pull requests this fork plans to fix, add or close.
 
 ## Building
 
@@ -26,49 +46,36 @@ The mod is licensed under the [LGPL v2.1](LICENSE), like the original.
 ```
 
 The jars are written to `neoforge/build/libs` and `fabric/build/libs`. Gradle needs a full JDK 25.
-The build uses Darkhax' [Minecraft Mod Conventions plugin](https://github.com/Darkhax-Minecraft/Minecraft-Mod-Conventions-Plugin)
-(`net.darkhax.mmc`), which also regenerates `fabric.mod.json`, `neoforge.mods.toml` and the metadata block at the end
+The build uses Darkhax's [Minecraft Mod Conventions plugin](https://github.com/Darkhax-Minecraft/Minecraft-Mod-Conventions-Plugin)
+(`net.darkhax.mmc`). That plugin also regenerates `fabric.mod.json`, `neoforge.mods.toml` and the metadata block at the end
 of this file on every build.
 
-## Notable changes compared to 1.21.1
+## Changes from 1.21.1
 
-- Build migrated from the old `buildSrc` multiloader setup to the `net.darkhax.mmc` plugin used by the upstream 26.x mods.
-- Since 1.21.2 the server no longer sends recipes to the client. BotanyPots needs its recipes on the client for rendering
-  and JEI, so its recipe types are now synchronized explicitly (NeoForge `OnDatapackSyncEvent` / Fabric `RecipeSynchronization`).
-- `ReloadableCache` / `SidedReloadableCache` were removed from Bookshelf and now live in
+- The build moved from the old `buildSrc` multiloader setup to the `net.darkhax.mmc` plugin that the upstream 26.x mods use.
+- Since 1.21.2 the server no longer sends recipes to the client. Botany Pots needs its recipes on the client for rendering
+  and JEI, so it now syncs its own recipe types (NeoForge `OnDatapackSyncEvent`, Fabric `RecipeSynchronization`).
+- `ReloadableCache` and `SidedReloadableCache` were removed from Bookshelf. They now live in
   `net.darkhax.botanypots.common.api.function`.
-- Rendering was rewritten for the new render-state / `SubmitNodeCollector` pipeline. **The `DisplayRenderer` API changed:**
-  the `MultiBufferSource` parameter was replaced by `SubmitNodeCollector` and `CameraRenderState`. Fluid rendering is
-  implemented locally because Bookshelf 26.1 does not support it yet.
-- Data files were converted to the 26.1 formats (plain/`#tag` ingredients, `neoforge:ingredient_type` for custom
-  ingredients, renamed attribute ids, item model definitions in `assets/botanypots/items`, GUI slot sprites).
-- `ItemStack` values in data (`new_soil`, `new_seed`, simple drop `result`) are parsed as `ItemStackTemplate`.
+- Rendering was rewritten for the new render-state and `SubmitNodeCollector` pipeline. **The `DisplayRenderer` API changed:**
+  `MultiBufferSource` was replaced by `SubmitNodeCollector` and `CameraRenderState`. Fluid rendering is implemented
+  locally because Bookshelf 26.1 does not support it yet.
+- Data files use the 26.1 formats: plain or `#tag` ingredients, `neoforge:ingredient_type` for custom ingredients, renamed
+  attribute ids, item model definitions in `assets/botanypots/items`, and GUI slot sprites.
+- `ItemStack` values in data (`new_soil`, `new_seed`, and the simple drop `result`) are parsed as `ItemStackTemplate`.
 - The CraftTweaker and Simple Loot Viewer integrations were dropped because those mods are not available for 26.1.
 
-## Growing trees
+## Data packs
 
-Trees are not part of Botany Pots itself but of the add-on [Botany Trees](https://github.com/Darkhax-Minecraft/BotanyTrees),
-which has no 26.1 release. Because the recipe format is unchanged, its data works as a plain data pack with this port:
-see [`datapacks/botany-trees`](datapacks/botany-trees) (vanilla trees incl. pale oak, drop into `<world>/datapacks`, `/reload`).
+These ship as separate data packs in [`datapacks/`](datapacks). Drop one into `<world>/datapacks` and run `/reload`.
 
-## Mystical Agriculture
-
-Mystical Agriculture crops have no loot tables (their drops are computed in code), so in a Botany Pot they would only return
-a seed. [`datapacks/botany-mystical`](datapacks/botany-mystical) adds explicit essence/seed drops for all 136 crops and
-registers the Essence Farmlands as soils with per-tier growth and yield bonuses.
-
-[`datapacks/botany-prosperity`](datapacks/botany-prosperity) makes Prosperity Shards renewable: a Prosperity Seed Base grows in the
-pot and drops one shard every two minutes, for Skyblock worlds without Prosperity Ore.
-
-## Status
-
-Ready-built jars are on the [Releases page](https://github.com/mike-goldfinger/BotanyPots/releases).
-
-- **NeoForge:** play-tested since 2026-10-28 on a dedicated server (NeoForge 26.1.2.116, alongside AE2, Mystical Agriculture,
-  Ex Deorum, Powah, JEI and others) and in single-player: crop rendering, GUI, JEI integration, hopper pots and data packs
-  (including [`datapacks/botany-trees`](datapacks/botany-trees)) work. Versions 26.1.2.1–26.1.2.3 fixed a client crash on
-  start, recipe sync when loading a world, and the pot item names.
-- **Fabric:** compiles and a dedicated server loads all recipes without data errors, but it has **not been play-tested**.
+- [`botany-trees`](datapacks/botany-trees): vanilla trees, including pale oak, from the
+  [Botany Trees](https://github.com/Darkhax-Minecraft/BotanyTrees) add-on, which has no 26.x release.
+- [`botany-mystical`](datapacks/botany-mystical): Mystical Agriculture crops have no loot tables, so this pack adds
+  explicit essence and seed drops for all 136 crops. It also registers the Essence Farmlands as soils, with growth and yield
+  bonuses for each tier.
+- [`botany-prosperity`](datapacks/botany-prosperity): a Prosperity Seed Base grows in a pot and drops one shard every two
+  minutes. This makes Prosperity Shards renewable in Skyblock worlds that have no Prosperity Ore.
 
 <details>
 <summary>Upstream metadata (generated by the build plugin, refers to the original mod)</summary>
@@ -77,7 +84,7 @@ Ready-built jars are on the [Releases page](https://github.com/mike-goldfinger/B
 # BotanyPots [![CurseForge Project](https://img.shields.io/curseforge/dt/353928?logo=curseforge&label=CurseForge&style=flat-square&labelColor=2D2D2D&color=555555)](https://www.curseforge.com/minecraft/mc-mods/botany-pots) [![Modrinth Project](https://img.shields.io/modrinth/dt/U6BUTZ7K?logo=modrinth&label=Modrinth&style=flat-square&labelColor=2D2D2D&color=555555)](https://modrinth.com/mod/botany-pots) [![Maven Project](https://img.shields.io/maven-metadata/v?style=flat-square&logoColor=D31A38&labelColor=2D2D2D&color=555555&label=Latest&logo=gradle&metadataUrl=https%3A%2F%2Fmaven.blamejared.com%2Fnet%2Fdarkhax%2Fbotanypots%2Fbotanypots-common-26.1.2%2Fmaven-metadata.xml)](https://maven.blamejared.com/net/darkhax/botanypots)
 <!-- name-end -->
 <!-- description-start -->
-This is the official GitHub repo for the BotanyPots mod. Pots for growing different types of plants. You can download this mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/botany-pots) or [Modrinth](https://modrinth.com/mod/botany-pots). Please report issues [here](https://github.com/mike-goldfinger/BotanyPots/issues).
+This is the official GitHub repo for the BotanyPots mod. Pots for growing different types of plants. You can download this mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/botany-pots) or [Modrinth](https://modrinth.com/mod/botany-pots). Please report issues [here](https://github.com/IterumMods/BotanyPotsRegrown/issues).
 <!-- description-end -->
 
 <!-- maven-start -->
