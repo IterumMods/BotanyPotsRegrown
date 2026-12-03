@@ -3,8 +3,7 @@
 ## Unreleased (26.3)
 
 - Builds for Minecraft 26.3 on NeoForge and Fabric (upstream #525), with Bookshelf 26.3.0.4, Prickle 26.3.0.2 and JEI 31.
-  A NeoForge 26.3 server starts with every Botany Pots recipe and loot table loading cleanly; it is not play-tested
-  in a client yet.
+  Play-tested on NeoForge 26.3.0.118 in survival; the Fabric build compiles but is not play-tested yet.
 - Adapted to the 26.3 API: `BlockPredicate` moved to `net.minecraft.advancements.predicates`, the block sheet render
   types were removed from `Sheets`, `Block.codec()` and the `FriendlyByteBuf` list helpers were removed, and
   `CommandSourceStack`, `EntityType.loadEntityRecursive` and Bookshelf's `MapCodecs.BLOCK_STATE_MAP_CODEC` changed.
