@@ -4,6 +4,7 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.darkhax.botanypots.common.impl.addons.jei.crop.CropCategory;
@@ -16,6 +17,7 @@ import net.darkhax.botanypots.common.impl.BotanyPotsMod;
 import net.darkhax.botanypots.common.impl.data.recipe.crop.BasicCrop;
 import net.darkhax.botanypots.common.impl.data.recipe.interaction.BasicPotInteraction;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
@@ -60,6 +62,15 @@ public class BotanyPotsJeiPlugin implements IModPlugin {
             }
             registration.addRecipes(INTERACTION, interactions);
         }
+    }
+
+    @Override
+    public void registerRecipeCatalysts(@NotNull IRecipeCatalystRegistration registration) {
+        // Upstream #476: looking up the uses of a pot should show what it can grow. Only the plain terracotta pots are
+        // registered, because listing all 66 coloured pots would bury every recipe page under catalysts.
+        BuiltInRegistries.ITEM.getOptional(BotanyPotsMod.id("terracotta_botany_pot")).ifPresent(pot -> registration.addRecipeCatalysts(CROP, pot));
+        BuiltInRegistries.ITEM.getOptional(BotanyPotsMod.id("terracotta_hopper_botany_pot")).ifPresent(pot -> registration.addRecipeCatalysts(CROP, pot));
+        BuiltInRegistries.ITEM.getOptional(BotanyPotsMod.id("terracotta_botany_pot")).ifPresent(pot -> registration.addRecipeCatalysts(INTERACTION, pot));
     }
 
     @NotNull
