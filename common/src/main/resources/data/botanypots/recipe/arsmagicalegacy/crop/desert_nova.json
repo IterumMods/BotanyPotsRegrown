@@ -1,0 +1,26 @@
+{
+  "bookshelf:load_conditions": [
+    {
+      "type": "bookshelf:block_exists",
+      "values": [
+        "arsmagicalegacy:desert_nova"
+      ]
+    }
+  ],
+  "type": "botanypots:block_derived_crop",
+  "block": "arsmagicalegacy:desert_nova",
+  "input": "arsmagicalegacy:desert_nova",
+  "grow_time": 1200,
+  "drops": [
+    {
+      "type": "botanypots:items",
+      "items": [
+        {
+          "result": {
+            "id": "arsmagicalegacy:desert_nova"
+          }
+        }
+      ]
+    }
+  ]
+}

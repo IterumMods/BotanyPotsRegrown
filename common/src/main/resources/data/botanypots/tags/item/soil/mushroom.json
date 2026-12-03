@@ -1,5 +1,45 @@
 {
   "values": [
-    "minecraft:netherrack"
+    "minecraft:netherrack",
+    {
+      "id": "arsmagicalegacy:chimerite_ore",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:deepslate_chimerite_ore",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:deepslate_moonstone_ore",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:deepslate_topaz_ore",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:deepslate_vinteum_ore",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:moonstone_ore",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:topaz_ore",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:vinteum_ore",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:witchwood_log",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:witchwood_wood",
+      "required": false
+    }
   ]
 }

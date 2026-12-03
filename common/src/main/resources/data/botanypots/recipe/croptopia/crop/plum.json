@@ -1,0 +1,20 @@
+{
+  "bookshelf:load_conditions": [
+    {
+      "type": "bookshelf:block_exists",
+      "values": [
+        "croptopia:plum_sapling"
+      ]
+    }
+  ],
+  "type": "botanypots:block_derived_crop",
+  "block": "croptopia:plum_sapling",
+  "input": "croptopia:plum_sapling",
+  "grow_time": 1400,
+  "drops": [
+    {
+      "type": "botanypots:loot_table",
+      "table_id": "botanypots:botanypots/croptopia/crop/plum"
+    }
+  ]
+}

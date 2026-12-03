@@ -1,0 +1,20 @@
+{
+  "bookshelf:load_conditions": [
+    {
+      "type": "bookshelf:block_exists",
+      "values": [
+        "croptopia:cinnamon_sapling"
+      ]
+    }
+  ],
+  "type": "botanypots:block_derived_crop",
+  "block": "croptopia:cinnamon_sapling",
+  "input": "croptopia:cinnamon_sapling",
+  "grow_time": 1600,
+  "drops": [
+    {
+      "type": "botanypots:loot_table",
+      "table_id": "botanypots:botanypots/croptopia/crop/cinnamon"
+    }
+  ]
+}

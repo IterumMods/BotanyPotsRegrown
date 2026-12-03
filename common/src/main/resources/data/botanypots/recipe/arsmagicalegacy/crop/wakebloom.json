@@ -1,0 +1,26 @@
+{
+  "bookshelf:load_conditions": [
+    {
+      "type": "bookshelf:block_exists",
+      "values": [
+        "arsmagicalegacy:wakebloom"
+      ]
+    }
+  ],
+  "type": "botanypots:block_derived_crop",
+  "block": "arsmagicalegacy:wakebloom",
+  "input": "arsmagicalegacy:wakebloom",
+  "grow_time": 1200,
+  "drops": [
+    {
+      "type": "botanypots:items",
+      "items": [
+        {
+          "result": {
+            "id": "arsmagicalegacy:wakebloom"
+          }
+        }
+      ]
+    }
+  ]
+}

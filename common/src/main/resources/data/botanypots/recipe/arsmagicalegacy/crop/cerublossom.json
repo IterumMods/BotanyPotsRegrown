@@ -1,0 +1,26 @@
+{
+  "bookshelf:load_conditions": [
+    {
+      "type": "bookshelf:block_exists",
+      "values": [
+        "arsmagicalegacy:cerublossom"
+      ]
+    }
+  ],
+  "type": "botanypots:block_derived_crop",
+  "block": "arsmagicalegacy:cerublossom",
+  "input": "arsmagicalegacy:cerublossom",
+  "grow_time": 1200,
+  "drops": [
+    {
+      "type": "botanypots:items",
+      "items": [
+        {
+          "result": {
+            "id": "arsmagicalegacy:cerublossom"
+          }
+        }
+      ]
+    }
+  ]
+}

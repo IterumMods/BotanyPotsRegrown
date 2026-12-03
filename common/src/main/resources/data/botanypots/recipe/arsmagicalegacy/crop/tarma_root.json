@@ -1,0 +1,26 @@
+{
+  "bookshelf:load_conditions": [
+    {
+      "type": "bookshelf:block_exists",
+      "values": [
+        "arsmagicalegacy:tarma_root"
+      ]
+    }
+  ],
+  "type": "botanypots:block_derived_crop",
+  "block": "arsmagicalegacy:tarma_root",
+  "input": "arsmagicalegacy:tarma_root",
+  "grow_time": 1200,
+  "drops": [
+    {
+      "type": "botanypots:items",
+      "items": [
+        {
+          "result": {
+            "id": "arsmagicalegacy:tarma_root"
+          }
+        }
+      ]
+    }
+  ]
+}

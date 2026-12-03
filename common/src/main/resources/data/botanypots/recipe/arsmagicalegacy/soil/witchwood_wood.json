@@ -1,0 +1,16 @@
+{
+  "bookshelf:load_conditions": [
+    {
+      "type": "bookshelf:block_exists",
+      "values": [
+        "arsmagicalegacy:witchwood_wood"
+      ]
+    }
+  ],
+  "type": "botanypots:block_derived_soil",
+  "block": "arsmagicalegacy:witchwood_wood",
+  "input": [
+    "arsmagicalegacy:witchwood_log",
+    "arsmagicalegacy:witchwood_wood"
+  ]
+}

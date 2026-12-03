@@ -1,0 +1,12 @@
+{
+  "bookshelf:load_conditions": [
+    {
+      "type": "bookshelf:block_exists",
+      "values": [
+        "arsmagicalegacy:deepslate_moonstone_ore"
+      ]
+    }
+  ],
+  "type": "botanypots:block_derived_soil",
+  "block": "arsmagicalegacy:deepslate_moonstone_ore"
+}

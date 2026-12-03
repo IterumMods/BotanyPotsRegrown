@@ -1,0 +1,12 @@
+{
+  "bookshelf:load_conditions": [
+    {
+      "type": "bookshelf:block_exists",
+      "values": [
+        "arsmagicalegacy:chimerite_ore"
+      ]
+    }
+  ],
+  "type": "botanypots:block_derived_soil",
+  "block": "arsmagicalegacy:chimerite_ore"
+}

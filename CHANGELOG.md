@@ -19,3 +19,10 @@
 - Farmer's Delight rich soil can be tilled into rich soil farmland inside a pot (upstream #513). Adapted from upstream
   PR #485 by **DarkBladeNemo**.
 - Looking up the uses of a terracotta botany pot or hopper pot in JEI now shows what it can grow (upstream #476).
+
+### Compatibility
+
+- Croptopia's 27 fruit and nut trees, and Ars Magica Legacy's 5 plants, 8 ore soils and witchwood soil, now grow in pots.
+  Both mods still ship data in the old 1.20 Botany Pots format, which fails to load on 1.21.1 and later. Botany Pots
+  Regrown now includes converted copies with the same growth times and drops. Each loads only when its mod is installed.
+  The old files in those mods still log parse errors; they are harmless.
