@@ -19,6 +19,18 @@
 - Farmer's Delight rich soil can be tilled into rich soil farmland inside a pot (upstream #513). Adapted from upstream
   PR #485 by **DarkBladeNemo**.
 - Looking up the uses of a terracotta botany pot or hopper pot in JEI now shows what it can grow (upstream #476).
+- JEI now shows when a drop needs a particular tool in the pot's tool slot, such as Silk Touch for sculk or shears for
+  grass (upstream #482). The requirement is read from the loot table's `match_tool` conditions.
+
+### Checked and closed
+
+- Client lag from recipe lookups (upstream #458, #421, PR #423): the pot caches its crop and soil, the recipe cache is
+  indexed by item, and pots sync only when their contents change. The 1.18 and 1.20 causes are gone.
+- Botany pots in block entity type tags (upstream #452): every pot uses the single block entity type
+  `botanypots:botany_pot`. Tag that id, not a pot's block id.
+- Fabric dependency id (upstream #453): `fabric.mod.json` already depends on `fabric-api`.
+- Config crash when `botanypots.json` already exists (upstream #477): fixed in Prickle; the config is reused across
+  launches.
 
 ### Compatibility
 

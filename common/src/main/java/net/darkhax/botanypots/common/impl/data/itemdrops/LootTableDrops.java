@@ -10,6 +10,9 @@ import net.darkhax.botanypots.common.api.data.itemdrops.ItemDropProviderType;
 import net.darkhax.botanypots.common.impl.BotanyPotsMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -20,6 +23,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -29,34 +33,44 @@ public class LootTableDrops implements ItemDropProvider {
     public static final MapCodec<LootTableDrops> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Identifier.CODEC.fieldOf("table_id").forGetter(LootTableDrops::getTableId)
     ).apply(instance, LootTableDrops::new));
+    /**
+     * Syncs the tool requirement of each display item, in the same order as the display items. An empty component
+     * means the item needs no particular tool.
+     */
+    public static final StreamCodec<RegistryFriendlyByteBuf, List<Component>> DISPLAY_NOTES_STREAM = ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list());
     public static final StreamCodec<RegistryFriendlyByteBuf, LootTableDrops> STREAM = StreamCodec.of(
             (buf, val) -> {
                 buf.writeIdentifier(val.tableId);
                 ItemStack.OPTIONAL_LIST_STREAM_CODEC.encode(buf, val.displayItems.get());
+                DISPLAY_NOTES_STREAM.encode(buf, val.getDisplayNotes());
             },
             buf -> {
                 final Identifier tableId = buf.readIdentifier();
                 final List<ItemStack> items = ItemStack.OPTIONAL_LIST_STREAM_CODEC.decode(buf);
-                return new LootTableDrops(tableId, items);
+                final List<Component> notes = DISPLAY_NOTES_STREAM.decode(buf);
+                return new LootTableDrops(tableId, items, notes);
             }
     );
 
     private final Identifier tableId;
     private final CachedSupplier<LootTable> cachedTable;
     private final CachedSupplier<List<ItemStack>> displayItems;
+    private final CachedSupplier<List<Component>> displayNotes;
 
     // Server
     public LootTableDrops(Identifier tableId) {
         this.tableId = tableId;
         this.cachedTable = CachedSupplier.cache(this::lookupTable);
         this.displayItems = CachedSupplier.cache(this::buildDisplayItems);
+        this.displayNotes = CachedSupplier.cache(this::buildDisplayNotes);
     }
 
     // client
-    public LootTableDrops(Identifier tableId, List<ItemStack> displayItems) {
+    public LootTableDrops(Identifier tableId, List<ItemStack> displayItems, List<Component> displayNotes) {
         this.tableId = tableId;
         this.cachedTable = CachedSupplier.singleton(null);
         this.displayItems = CachedSupplier.singleton(displayItems);
+        this.displayNotes = CachedSupplier.singleton(displayNotes);
     }
 
     public LootTable lookupTable() {
@@ -65,6 +79,22 @@ public class LootTableDrops implements ItemDropProvider {
 
     public List<ItemStack> buildDisplayItems() {
         return LootPoolEntryDescriptions.getUniqueItems(BotanyPotsMod.server(), this.cachedTable.get());
+    }
+
+    /**
+     * Finds the tool each display item needs, such as shears or Silk Touch, from the loot table's conditions.
+     */
+    public List<Component> buildDisplayNotes() {
+        return this.hasCachedTable() ? ToolRequirements.describe(BotanyPotsMod.server(), this.cachedTable.get(), this.getDisplayItems()) : List.of();
+    }
+
+    /**
+     * Gets the tool requirement of each display item, in the same order as {@link #getDisplayItems()}.
+     *
+     * @return The requirements. An empty component means the item needs no particular tool.
+     */
+    public final List<Component> getDisplayNotes() {
+        return this.displayNotes.get();
     }
 
     public final boolean hasCachedTable() {
@@ -101,5 +131,17 @@ public class LootTableDrops implements ItemDropProvider {
     @Override
     public final List<ItemStack> getDisplayItems() {
         return this.displayItems.get();
+    }
+
+    @Override
+    public Optional<Component> getDisplayNote(ItemStack stack) {
+        final List<ItemStack> items = this.getDisplayItems();
+        final List<Component> notes = this.getDisplayNotes();
+        for (int i = 0; i < items.size() && i < notes.size(); i++) {
+            if (items.get(i).is(stack.getItem()) && !notes.get(i).getString().isEmpty()) {
+                return Optional.of(notes.get(i));
+            }
+        }
+        return Optional.empty();
     }
 }

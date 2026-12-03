@@ -11,6 +11,7 @@ import net.darkhax.botanypots.common.api.data.itemdrops.ItemDropProviderType;
 import net.darkhax.botanypots.common.impl.BotanyPotsMod;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -38,12 +39,14 @@ public class BlockDrops extends LootTableDrops {
                 buf.writeIdentifier(BuiltInRegistries.BLOCK.getKey(val.getBlock()));
                 buf.writeIdentifier(val.getTableId());
                 ItemStack.OPTIONAL_LIST_STREAM_CODEC.encode(buf, val.getDisplayItems());
+                DISPLAY_NOTES_STREAM.encode(buf, val.getDisplayNotes());
             },
             buf -> {
                 final Block block = BuiltInRegistries.BLOCK.getValue(buf.readIdentifier());
                 final Identifier tableId = buf.readIdentifier();
                 final List<ItemStack> items = ItemStack.OPTIONAL_LIST_STREAM_CODEC.decode(buf);
-                return new BlockDrops(block, tableId, items);
+                final List<Component> notes = DISPLAY_NOTES_STREAM.decode(buf);
+                return new BlockDrops(block, tableId, items, notes);
             }
     );
 
@@ -64,13 +67,13 @@ public class BlockDrops extends LootTableDrops {
     }
 
     // client
-    public BlockDrops(Block block, Identifier tableId, List<ItemStack> display) {
-        this(block, block.defaultBlockState(), tableId, display);
+    public BlockDrops(Block block, Identifier tableId, List<ItemStack> display, List<Component> notes) {
+        this(block, block.defaultBlockState(), tableId, display, notes);
     }
 
     // client
-    public BlockDrops(Block block, BlockState harvestState, Identifier tableId, List<ItemStack> display) {
-        super(tableId, display);
+    public BlockDrops(Block block, BlockState harvestState, Identifier tableId, List<ItemStack> display, List<Component> notes) {
+        super(tableId, display, notes);
         this.block = block;
         this.harvestState = harvestState;
     }

@@ -24,12 +24,12 @@ Status: **proposed**. Nothing below is final until the owner approves it.
 | #165 | A crop that returns negative required growth ticks still "grows" and harvests every tick. | Treat a negative requirement as "cannot grow here". |
 | #513 | Farmer's Delight rich soil cannot be tilled into rich soil farmland inside a pot. | Adopt PR #485 by **DarkBladeNemo**; convert it to 26.1 ingredient format. |
 | #520 | Nether sprouts sit at 100% and never produce anything. | Investigate the block-derived crop and the drop/tool requirement. |
-| #482 | JEI does not show that a drop needs silk touch or shears. | Show the required tool in the JEI crop category. |
+| #482 | JEI does not show that a drop needs silk touch or shears. | **Done.** Read from the loot table's `match_tool` conditions and shown in the drop tooltip. |
 | #476 | Looking up "uses" of a botany pot in JEI shows nothing. | Register the pots as catalysts for the crop category. |
-| #458, #421, #423 | The crop/soil recipe lookup runs on every tick and causes client lag. | Check against the current `RecipeCache`. Close if it is already fixed; otherwise adapt PR #423 by **MUYUTwilighter**. |
-| #452 | Botany pots cannot be added to block entity type tags (ProjectE and Gadgets blacklists). | Investigate. |
-| #453 | `fabric.mod.json` depends on the wrong Fabric API id. | Check the generated file. |
-| #477 | Crash because the config file already exists. | Fixed upstream in 21.1.40 and Prickle 21.1.11; verify on 26.1.2 and close. |
+| #458, #421, #423 | The crop/soil recipe lookup runs on every tick and causes client lag. | **Already fixed.** Pots cache their crop and soil, `RecipeCache` is indexed by item, and pots sync only on change. |
+| #452 | Botany pots cannot be added to block entity type tags (ProjectE and Gadgets blacklists). | **Not a bug.** All pots share the block entity type `botanypots:botany_pot`; the report tagged a block id. Document it. |
+| #453 | `fabric.mod.json` depends on the wrong Fabric API id. | **Already fixed.** It depends on `fabric-api`. |
+| #477 | Crash because the config file already exists. | **Verified fixed** on 26.1.2: the existing config is reused across launches. |
 
 ## 3. Features (needs approval)
 

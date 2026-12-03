@@ -7,6 +7,7 @@ import net.darkhax.botanypots.common.api.data.itemdrops.ItemDropProviderType;
 import net.darkhax.botanypots.common.impl.BotanyPotsMod;
 import net.darkhax.botanypots.common.impl.Helpers;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -27,12 +28,14 @@ public class BlockStateDrops extends BlockDrops {
                 Helpers.BLOCK_STATE_STREAM.encode(buf, val.getHarvestState());
                 buf.writeIdentifier(val.getTableId());
                 ItemStack.OPTIONAL_LIST_STREAM_CODEC.encode(buf, val.getDisplayItems());
+                DISPLAY_NOTES_STREAM.encode(buf, val.getDisplayNotes());
             },
             buf -> {
                 final BlockState state = Helpers.BLOCK_STATE_STREAM.decode(buf);
                 final Identifier tableId = buf.readIdentifier();
                 final List<ItemStack> items = ItemStack.OPTIONAL_LIST_STREAM_CODEC.decode(buf);
-                return new BlockStateDrops(state, tableId, items);
+                final List<Component> notes = DISPLAY_NOTES_STREAM.decode(buf);
+                return new BlockStateDrops(state, tableId, items, notes);
             }
     );
 
@@ -42,8 +45,8 @@ public class BlockStateDrops extends BlockDrops {
     }
 
     // client
-    public BlockStateDrops(BlockState state, Identifier tableId, List<ItemStack> displayItems) {
-        super(state.getBlock(), state, tableId, displayItems);
+    public BlockStateDrops(BlockState state, Identifier tableId, List<ItemStack> displayItems, List<Component> notes) {
+        super(state.getBlock(), state, tableId, displayItems, notes);
     }
 
     @Override
