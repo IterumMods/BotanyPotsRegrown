@@ -3,10 +3,12 @@ package net.darkhax.botanypots.common.api.data.itemdrops;
 import net.darkhax.bookshelf.common.api.PhysicalSide;
 import net.darkhax.bookshelf.common.api.annotation.OnlyFor;
 import net.darkhax.botanypots.common.api.context.BotanyPotContext;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 /**
@@ -38,4 +40,16 @@ public interface ItemDropProvider {
      */
     @OnlyFor(PhysicalSide.CLIENT)
     List<ItemStack> getDisplayItems();
+
+    /**
+     * Gets a note about one of the display items, such as the tool it needs in the pot's tool slot. Recipe viewers show
+     * it in the item's tooltip.
+     *
+     * @param stack A display item of this provider.
+     * @return The note, or empty when there is nothing to add.
+     */
+    @OnlyFor(PhysicalSide.CLIENT)
+    default Optional<Component> getDisplayNote(ItemStack stack) {
+        return Optional.empty();
+    }
 }

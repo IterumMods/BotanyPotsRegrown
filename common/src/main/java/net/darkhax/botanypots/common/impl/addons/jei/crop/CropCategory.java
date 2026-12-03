@@ -25,7 +25,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class CropCategory implements IRecipeCategory<CropInfo> {
 
@@ -113,6 +115,13 @@ public class CropCategory implements IRecipeCategory<CropInfo> {
         final IRecipeSlotBuilder[] dropSlots = new IRecipeSlotBuilder[12];
         for (int nextSlotId = 0; nextSlotId < dropSlots.length; nextSlotId++) {
             dropSlots[nextSlotId] = builder.addSlot(RecipeIngredientRole.OUTPUT, 81 + 18 * (nextSlotId % 4), 1 + 18 * (nextSlotId / 4));
+            // Shows the tool a drop needs in the pot's tool slot, such as shears or Silk Touch (upstream #482).
+            dropSlots[nextSlotId].addRichTooltipCallback((view, tooltip) -> view.getDisplayedItemStack().ifPresent(stack -> {
+                final Set<String> shown = new HashSet<>();
+                for (ItemDropProvider provider : recipe.drops()) {
+                    provider.getDisplayNote(stack).filter(note -> shown.add(note.getString())).ifPresent(tooltip::add);
+                }
+            }));
         }
         int nextOutputSlot = 0;
         for (ItemDropProvider dropProvider : recipe.drops()) {
