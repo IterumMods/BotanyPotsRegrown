@@ -45,6 +45,7 @@ Status: **proposed**. Nothing below is final until the owner approves it.
 | #364 | Group soils with the same modifier in JEI. | |
 | #6, #7 | Soils that change drops; loot conditions on crop output. | Large API change. Deferred. |
 | #422 | REI display. | Deferred. JEI is what the pack uses. |
+| (found in testing) | Read the old 1.20 Botany Pots data format that some mods still ship. Croptopia (27 recipes) and Ars Magica Legacy (14) fail to load on 26.1.2 with "No key type" / "No key input". | Accept drops without `type`, soils given as `{"block": ...}`, and `seed` in place of `input`, and log a one-line deprecation warning per mod. |
 
 ## 4. Mod compatibility data
 
