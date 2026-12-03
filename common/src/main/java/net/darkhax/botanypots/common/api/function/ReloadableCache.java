@@ -1,5 +1,6 @@
 package net.darkhax.botanypots.common.api.function;
 
+import net.minecraft.world.entity.EntitySpawnRequest;
 import net.darkhax.botanypots.common.impl.data.SyncedRecipes;
 import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
@@ -193,7 +194,7 @@ public class ReloadableCache<T> implements Function<Level, T> {
         }
         return ReloadableCache.of(level -> {
             try {
-                return EntityType.loadEntityRecursive(entityData, level, EntitySpawnReason.LOAD, EntityProcessor.NOP);
+                return EntityType.loadEntityRecursive(entityData, level, new EntitySpawnRequest(EntitySpawnReason.LOAD, false), EntityProcessor.NOP);
             }
             catch (Exception e) {
                 throw new IllegalStateException("Encountered an error while constructing the target entity.", e);

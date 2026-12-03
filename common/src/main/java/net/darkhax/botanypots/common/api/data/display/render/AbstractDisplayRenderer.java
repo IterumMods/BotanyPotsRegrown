@@ -34,7 +34,7 @@ public abstract class AbstractDisplayRenderer<T extends Display, O extends Rende
         pose.translate(offset.x * scaleX, offset.y * scaleY, offset.z * scaleZ); // Apply user offset.
         pose.scale(scaleX, scaleY, scaleZ); // Apply user scale
         for (AxisAlignedRotation rotation : renderOptions.getRotations()) {
-            pose.mulPose(rotation.rotation); // Rotate the render
+            pose.rotate(rotation.rotation); // Rotate the render
             pose.translate(rotation.offset.x(), rotation.offset.y(), rotation.offset.z()); // Recenter the render.
         }
         this.render(context, display, renderOptions, pose, level, pos, tickDelta, collector, camera, light, overlay, pot, progress, growthScale, heightOffset);

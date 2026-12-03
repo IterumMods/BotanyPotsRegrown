@@ -51,7 +51,7 @@ public class BotanyPotRenderer implements BlockEntityRenderer<BotanyPotBlockEnti
 
     public static void applyRotation(AxisAlignedRotation rotation, PoseStack pose) {
         // Applies the rotation to the render.
-        pose.mulPose(rotation.rotation);
+        pose.rotate(rotation.rotation);
         // Realigns the render with the original axis-aligned position.
         pose.translate(rotation.offset.x(), rotation.offset.y(), rotation.offset.z());
     }

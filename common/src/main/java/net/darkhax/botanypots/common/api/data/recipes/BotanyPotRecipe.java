@@ -96,7 +96,7 @@ public abstract class BotanyPotRecipe implements Recipe<BotanyPotContext> {
      * @return A codec that serializes recipes of a given type.
      */
     public static <T extends Recipe<?>> Codec<T> recipeCodec(Supplier<RecipeType<T>> recipeType) {
-        return Codec.lazyInitialized(() -> Recipe.CODEC.xmap(recipe -> (T) recipe, recipe -> (Recipe<?>) recipe));
+        return Codec.lazyInitialized(() -> Recipe.DIRECT_CODEC.xmap(recipe -> (T) recipe, recipe -> (Recipe<?>) recipe));
     }
 
     /**

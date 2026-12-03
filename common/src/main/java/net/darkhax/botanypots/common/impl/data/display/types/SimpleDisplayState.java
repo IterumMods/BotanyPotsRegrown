@@ -18,7 +18,7 @@ public class SimpleDisplayState extends AbstractDisplay<BasicOptions> {
     public static final Identifier TYPE_ID = BotanyPotsMod.id("simple");
     public static final CachedSupplier<DisplayType<SimpleDisplayState>> TYPE = CachedSupplier.cache(() -> DisplayType.get(TYPE_ID));
     public static final MapCodec<SimpleDisplayState> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            MapCodecs.BLOCK_STATE_MAP_CODEC.fieldOf("block_state").forGetter(SimpleDisplayState::getState),
+            MapCodecs.BLOCK_STATE_MAP_CODEC.get("block_state", SimpleDisplayState::getState),
             BasicOptions.CODEC.optionalFieldOf("options", BasicOptions.ofDefault()).forGetter(SimpleDisplayState::renderOptions)
     ).apply(instance, SimpleDisplayState::new));
     public static final StreamCodec<FriendlyByteBuf, SimpleDisplayState> STREAM = StreamCodec.composite(Helpers.BLOCK_STATE_STREAM, SimpleDisplayState::getState, BasicOptions.STREAM, SimpleDisplayState::renderOptions, SimpleDisplayState::new);

@@ -1,5 +1,7 @@
 package net.darkhax.botanypots.common.impl.data.display.renderer;
 
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
 import net.darkhax.bookshelf.common.api.util.IRenderHelper;
@@ -60,7 +62,7 @@ public final class SimpleDisplayStateRenderer extends AbstractDisplayRenderer<Si
         final BlockTintSource tintSource = model.tintSource();
         final int tint = tintSource != null ? ARGB.opaque(tintColor(tintSource, blockState, level, pos)) : -1;
         final int[] color = {ARGB.alpha(tint), ARGB.red(tint), ARGB.green(tint), ARGB.blue(tint)};
-        collector.submitCustomGeometry(pose, Sheets.translucentBlockSheet(), (renderPose, consumer) -> IRenderHelper.GET.renderBox(consumer, renderPose.pose(), model.stillMaterial().sprite(), light, OverlayTexture.NO_OVERLAY, 0f, 1f, 0f, 1f, 0f, 1f, color));
+        collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentCull(TextureAtlas.LOCATION_BLOCKS), (renderPose, consumer) -> IRenderHelper.GET.renderBox(consumer, renderPose.pose(), model.stillMaterial().sprite(), light, OverlayTexture.NO_OVERLAY, 0f, 1f, 0f, 1f, 0f, 1f, color));
     }
 
     public static void renderBlockState(BlockState blockState, BlockEntityRendererProvider.Context context, PoseStack pose, Level level, BlockPos pos, SubmitNodeCollector collector, Optional<TintColor> tintColor, int light, int overlay, Set<Direction> faces) {
@@ -72,7 +74,7 @@ public final class SimpleDisplayStateRenderer extends AbstractDisplayRenderer<Si
                 return;
             }
             final boolean translucent = model.hasMaterialFlag(BakedQuad.FLAG_TRANSLUCENT);
-            collector.submitCustomGeometry(pose, translucent ? Sheets.translucentBlockSheet() : Sheets.cutoutBlockSheet(), (renderPose, consumer) -> {
+            collector.submitCustomGeometry(pose, translucent ? RenderTypes.entityTranslucentCull(TextureAtlas.LOCATION_BLOCKS) : RenderTypes.entityCutoutCull(TextureAtlas.LOCATION_BLOCKS), (renderPose, consumer) -> {
                 final QuadInstance instance = new QuadInstance();
                 for (BlockStateModelPart part : parts) {
                     for (Direction direction : faces) {

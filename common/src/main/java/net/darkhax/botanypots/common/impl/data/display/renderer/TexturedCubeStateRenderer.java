@@ -1,5 +1,7 @@
 package net.darkhax.botanypots.common.impl.data.display.renderer;
 
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.darkhax.bookshelf.common.api.util.IRenderHelper;
 import net.darkhax.botanypots.common.api.data.display.math.TintColor;
@@ -28,6 +30,6 @@ public final class TexturedCubeStateRenderer extends AbstractDisplayRenderer<Tex
     public void render(BlockEntityRendererProvider.Context context, TexturedCubeDisplayState display, RenderOptions renderOptions, PoseStack pose, Level level, BlockPos pos, float tickDelta, SubmitNodeCollector collector, CameraRenderState camera, int light, int overlay, BotanyPotBlockEntity pot, float progress, float growthScale, float heightOffset) {
         final TextureAtlasSprite sprite = IRenderHelper.GET.blockSprite(display.getTexture());
         final int[] color = display.renderOptions().getColor().orElse(TintColor.WHITE).asArray();
-        collector.submitCustomGeometry(pose, Sheets.translucentBlockSheet(), (renderPose, consumer) -> IRenderHelper.GET.renderBox(consumer, renderPose.pose(), sprite, light, overlay, 0f, 1f, 0f, 1f, 0f, 1f, color));
+        collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentCull(TextureAtlas.LOCATION_BLOCKS), (renderPose, consumer) -> IRenderHelper.GET.renderBox(consumer, renderPose.pose(), sprite, light, overlay, 0f, 1f, 0f, 1f, 0f, 1f, color));
     }
 }

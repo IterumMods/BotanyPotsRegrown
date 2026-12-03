@@ -19,7 +19,7 @@ public class BlockStateDrops extends BlockDrops {
 
     public static final Supplier<ItemDropProviderType<?>> TYPE = ItemDropProviderType.getLazy(BotanyPotsMod.id("block_state"));
     public static final MapCodec<BlockStateDrops> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            MapCodecs.BLOCK_STATE_MAP_CODEC.fieldOf("block_state").forGetter(BlockStateDrops::getHarvestState)
+            MapCodecs.BLOCK_STATE_MAP_CODEC.get("block_state", BlockStateDrops::getHarvestState)
     ).apply(instance, BlockStateDrops::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, BlockStateDrops> STREAM = StreamCodec.of(

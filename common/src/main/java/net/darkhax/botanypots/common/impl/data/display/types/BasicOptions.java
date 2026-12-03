@@ -56,7 +56,7 @@ public class BasicOptions implements RenderOptions {
         public void encode(@NotNull FriendlyByteBuf buf, @NotNull BasicOptions state) {
             Helpers.VECTOR3F_STREAM.encode(buf, state.scale);
             Helpers.VECTOR3F_STREAM.encode(buf, state.offset);
-            buf.writeCollection(state.rotations, AxisAlignedRotation.STREAM);
+            AxisAlignedRotation.STREAM.apply(ByteBufCodecs.list()).encode(buf, state.rotations);
             buf.writeBoolean(state.renderFluid);
             buf.writeOptional(state.tintColor, TintColor.STREAM);
             buf.writeInt(state.faces.size());
@@ -70,7 +70,7 @@ public class BasicOptions implements RenderOptions {
         public BasicOptions decode(@NotNull FriendlyByteBuf buf) {
             final Vector3f scale = Helpers.VECTOR3F_STREAM.decode(buf);
             final Vector3f offset = Helpers.VECTOR3F_STREAM.decode(buf);
-            final List<AxisAlignedRotation> rotations = buf.readList(AxisAlignedRotation.STREAM);
+            final List<AxisAlignedRotation> rotations = AxisAlignedRotation.STREAM.apply(ByteBufCodecs.list()).decode(buf);
             final boolean renderFluid = buf.readBoolean();
             final Optional<TintColor> tintColor = buf.readOptional(TintColor.STREAM);
             final Set<Direction> faces = new HashSet<>();

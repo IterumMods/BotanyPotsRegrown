@@ -105,7 +105,7 @@ public abstract class AbstractBotanyPotBlockEntity extends RandomizableContainer
         if (this.level instanceof ServerLevel serverLevel) {
             final Direction direction = this.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
             final Component name = this.getName();
-            return new CommandSourceStack(CommandSource.NULL, Vec3.atCenterOf(this.worldPosition), new Vec2(0f, direction.toYRot()), serverLevel, LevelBasedPermissionSet.GAMEMASTER, name.getString(), name, serverLevel.getServer(), null);
+            return new CommandSourceStack(CommandSource.NULL, Vec3.atCenterOf(this.worldPosition), new Vec2(0f, direction.toYRot()), serverLevel, LevelBasedPermissionSet.GAMEMASTER, name, serverLevel.getServer());
         }
         return null;
     }

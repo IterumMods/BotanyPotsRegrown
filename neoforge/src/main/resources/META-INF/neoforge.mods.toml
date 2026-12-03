@@ -4,12 +4,11 @@ issueTrackerURL = "https://github.com/IterumMods/BotanyPotsRegrown/issues"
 
 [[mods]]
 modId = "botanypots"
-version = "26.1.2.3"
+version = "26.3.0.0"
 displayName = "BotanyPots"
-updateJSONURL = "https://updates.blamejared.com/get?n=botanypots&gv=26.1.2&ml=neoforge"
+updateJSONURL = "https://updates.blamejared.com/get?n=botanypots&gv=26.3&ml=neoforge"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/botany-pots"
-logoFile = "logo_botanypots.png"
-logoBlur = false
+iconFile = "logo_botanypots.png"
 credits = "This project is made possible with Patreon support from players like you. Thank you! "
 authors = "Darkhax"
 description = "Pots for growing different types of plants."
@@ -23,14 +22,14 @@ config = "botanypots.neoforge.mixins.json"
 [[dependencies.botanypots]]
 modId = "minecraft"
 type = "required"
-versionRange = "26.1"
+versionRange = "26.3"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.botanypots]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1.0.1-beta,)"
+versionRange = "[26.3.0.34-beta,)"
 ordering = "NONE"
 side = "BOTH"
 

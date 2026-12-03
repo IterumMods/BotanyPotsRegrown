@@ -154,12 +154,6 @@ public class BotanyPotBlock extends BaseEntityBlock implements SimpleWaterlogged
         return createTickerHelper(type, BotanyPotBlockEntity.TYPE.get(), BotanyPotBlockEntity::tickPot);
     }
 
-    @NotNull
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        throw new RuntimeException("Codecs for this block have not been implemented yet. Sorry :(");
-    }
-
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         final BlockPos placedPos = context.getClickedPos();

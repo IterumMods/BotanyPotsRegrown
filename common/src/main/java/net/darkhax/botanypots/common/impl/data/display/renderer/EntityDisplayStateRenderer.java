@@ -33,7 +33,7 @@ public final class EntityDisplayStateRenderer extends DisplayRenderer<EntityDisp
             pose.scale(scale.x(), scale.y(), scale.z());
             displayState.getOffset().ifPresent(offset -> pose.translate(offset.x(), offset.y(), offset.z()));
             if (displayState.getSpinSpeed() > 0) {
-                pose.mulPose(Axis.YP.rotationDegrees((360f * displayState.getSpinSpeed()) * progress));
+                pose.rotate(Axis.YP.rotationDegrees((360f * displayState.getSpinSpeed()) * progress));
             }
             renderEntityAndPassengers(context.entityRenderer(), displayEntity, tickDelta, pose, collector, camera, light);
             pose.popPose();

@@ -19,7 +19,7 @@ import net.darkhax.botanypots.common.impl.Helpers;
 import net.darkhax.botanypots.common.impl.block.BotanyPotBlock;
 import net.darkhax.botanypots.common.impl.block.entity.BotanyPotBlockEntity;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.criterion.BlockPredicate;
+import net.minecraft.advancements.predicates.BlockPredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
@@ -211,7 +211,7 @@ public class BasicCrop extends Crop implements CacheableRecipe {
                 final Ingredient input = Helpers.INGREDIENT_NON_EMPTY.decode(buf);
                 final Ingredient soil = Helpers.INGREDIENT_NON_EMPTY.decode(buf);
                 final int growTime = ByteBufCodecs.INT.decode(buf);
-                final List<Display> display = buf.readList(DisplayType.DISPLAY_STATE_STREAM);
+                final List<Display> display = DisplayType.DISPLAY_STATE_STREAM.apply(ByteBufCodecs.list()).decode(buf);
                 final int light = ByteBufCodecs.INT.decode(buf);
                 final Optional<Identifier> functionId = buf.readOptional(Identifier.STREAM_CODEC);
 
@@ -231,7 +231,7 @@ public class BasicCrop extends Crop implements CacheableRecipe {
                 Helpers.INGREDIENT_NON_EMPTY.encode(buf, properties.input);
                 Helpers.INGREDIENT_NON_EMPTY.encode(buf, properties.soil);
                 ByteBufCodecs.INT.encode(buf, properties.growTime);
-                buf.writeCollection(properties.display, DisplayType.DISPLAY_STATE_STREAM);
+                DisplayType.DISPLAY_STATE_STREAM.apply(ByteBufCodecs.list()).encode(buf, properties.display);
                 ByteBufCodecs.INT.encode(buf, properties.lightLevel);
                 buf.writeOptional(properties.functionId, Identifier.STREAM_CODEC);
                 buf.writeInt(properties.drops.size());

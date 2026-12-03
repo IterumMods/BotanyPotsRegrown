@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased (26.3)
+
+- Builds for Minecraft 26.3 on NeoForge and Fabric (upstream #525), with Bookshelf 26.3.0.4, Prickle 26.3.0.2 and JEI 31.
+  It is not play-tested on 26.3 yet.
+- Adapted to the 26.3 API: `BlockPredicate` moved to `net.minecraft.advancements.predicates`, the block sheet render
+  types were removed from `Sheets`, `Block.codec()` and the `FriendlyByteBuf` list helpers were removed, and
+  `CommandSourceStack`, `EntityType.loadEntityRecursive` and Bookshelf's `MapCodecs.BLOCK_STATE_MAP_CODEC` changed.
+
 ## Unreleased (26.1.2)
 
 - The fork starts as Botany Pots Regrown, a continuation of Botany Pots by Darkhax.
