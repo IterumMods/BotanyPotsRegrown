@@ -3,10 +3,19 @@
 ## Unreleased (26.3)
 
 - Builds for Minecraft 26.3 on NeoForge and Fabric (upstream #525), with Bookshelf 26.3.0.4, Prickle 26.3.0.2 and JEI 31.
-  It is not play-tested on 26.3 yet.
+  A NeoForge 26.3 server starts with every Botany Pots recipe and loot table loading cleanly; it is not play-tested
+  in a client yet.
 - Adapted to the 26.3 API: `BlockPredicate` moved to `net.minecraft.advancements.predicates`, the block sheet render
   types were removed from `Sheets`, `Block.codec()` and the `FriendlyByteBuf` list helpers were removed, and
   `CommandSourceStack`, `EntityType.loadEntityRecursive` and Bookshelf's `MapCodecs.BLOCK_STATE_MAP_CODEC` changed.
+- Block states in recipe data keep the existing `block` and `properties` format. Bookshelf's 26.3 codec now expects
+  vanilla's `id` key, so Botany Pots carries its own block state codec.
+- The recipe cache is cleared when 26.3 finishes loading recipes. The recipe manager is no longer a reload listener
+  there.
+- Converted all 231 built-in loot tables to the 26.3 loot format, which replaces `conditions` and `functions` with
+  `condition` and `modifier`. In the old format, tables such as grass and ferns failed validation with "Unreachable
+  entry".
+  Add-on data packs that still use the old loot format need the same conversion.
 
 ## Unreleased (26.1.2)
 

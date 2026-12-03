@@ -2,29 +2,24 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:alternatives",
           "children": [
             {
               "type": "minecraft:item",
-              "conditions": [
-                {
-                  "chance": 0.15,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.15
+              },
               "name": "minecraft:large_fern"
             },
             {
               "type": "minecraft:item",
-              "conditions": [
-                {
-                  "chance": 0.30,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.3
+              },
               "name": "minecraft:wheat_seeds"
             },
             {

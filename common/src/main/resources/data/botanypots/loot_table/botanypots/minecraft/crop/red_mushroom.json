@@ -11,12 +11,10 @@
       ]
     },
     {
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.15
+      },
       "rolls": 1,
       "entries": [
         {
@@ -26,12 +24,10 @@
       ]
     },
     {
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.15
+      },
       "rolls": 1,
       "entries": [
         {

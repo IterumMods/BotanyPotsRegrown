@@ -1,5 +1,6 @@
 package net.darkhax.botanypots.common.impl.data.itemdrops;
 
+import net.darkhax.botanypots.common.impl.data.BlockStateCodec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.darkhax.bookshelf.common.api.data.codecs.map.MapCodecs;
@@ -19,7 +20,7 @@ public class BlockStateDrops extends BlockDrops {
 
     public static final Supplier<ItemDropProviderType<?>> TYPE = ItemDropProviderType.getLazy(BotanyPotsMod.id("block_state"));
     public static final MapCodec<BlockStateDrops> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            MapCodecs.BLOCK_STATE_MAP_CODEC.get("block_state", BlockStateDrops::getHarvestState)
+            BlockStateCodec.HELPER.get("block_state", BlockStateDrops::getHarvestState)
     ).apply(instance, BlockStateDrops::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, BlockStateDrops> STREAM = StreamCodec.of(
