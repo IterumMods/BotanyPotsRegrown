@@ -6,3 +6,16 @@
 - It is based on Mike Reilly's unofficial 26.1 port (26.1.2.3), which brought NeoForge and Fabric support for
   Minecraft 26.1 – 26.1.2.
 - Added [ROADMAP.md](ROADMAP.md), which triages the open upstream issues and pull requests.
+
+### Fixes
+
+- Hopper pots no longer try to push their storage into the block below on every tick, which caused lag with pipes and
+  full inventories (upstream #524, #366, #322, #431). They now wait `hopper_export_cooldown` ticks (default 8). While
+  nothing can be moved, the wait doubles up to `hopper_export_max_cooldown` (default 128). The back-off idea comes from
+  upstream PR #499 by **Vonr**.
+- A crop that cannot grow, because of a negative growth time or growth modifiers that add up to zero or less, no
+  longer harvests on every tick (upstream #165).
+- Nether sprouts and small dripleaf now drop without shears (upstream #520).
+- Farmer's Delight rich soil can be tilled into rich soil farmland inside a pot (upstream #513). Adapted from upstream
+  PR #485 by **DarkBladeNemo**.
+- Looking up the uses of a terracotta botany pot or hopper pot in JEI now shows what it can grow (upstream #476).
