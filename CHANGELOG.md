@@ -19,8 +19,9 @@
 - Farmer's Delight rich soil can be tilled into rich soil farmland inside a pot (upstream #513). Adapted from upstream
   PR #485 by **DarkBladeNemo**.
 - Looking up the uses of a terracotta botany pot or hopper pot in JEI now shows what it can grow (upstream #476).
-- JEI now shows when a drop needs a particular tool in the pot's tool slot, such as Silk Touch for sculk or shears for
-  grass (upstream #482). The requirement is read from the loot table's `match_tool` conditions.
+- JEI now shows when a drop needs a particular tool in the pot's tool slot, such as Silk Touch for the whole melon
+  block (upstream #482). Hover the drop on the Crops page to see it. The requirement is read from the loot table's
+  `match_tool` conditions.
 
 ### Checked and closed
 
